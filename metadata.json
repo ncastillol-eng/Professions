@@ -1,0 +1,10 @@
+{
+  "name": "Memory Quest — Unlock Your English",
+  "description": "An interactive English learning adventure game for Pre-A1 and A1 learners that evolves from visual memory cards to autonomous sentence construction.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
