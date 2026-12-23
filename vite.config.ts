@@ -7,6 +7,19 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
+      // Pages also serves the repository root. Keep a ready-to-run copy there,
+      // but always use the source template in Vite development and builds.
+      {
+        name: 'memory-quest-source-entry',
+        transformIndexHtml: {
+          order: 'pre',
+          handler(html, ctx) {
+            return path.basename(ctx.filename) === 'index.html'
+              ? fs.readFileSync(path.resolve('app.template.html'), 'utf8')
+              : html;
+          },
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
@@ -42,3 +55,4 @@ export default defineConfig(() => {
     },
   };
 });
+
