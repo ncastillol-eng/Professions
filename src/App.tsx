@@ -271,6 +271,10 @@ export default function App() {
     <>
       {screen === 'TITLE' && (
         <TitleScreen
+          onQuickPlay={() => {
+            setActiveWorldId(1);
+            setScreen('WORLD_PLAY');
+          }}
           saveState={saveState}
           onStart={() => {
             if (!saveState.hasOnboarded) {
