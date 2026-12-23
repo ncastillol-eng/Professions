@@ -1,6 +1,15 @@
 import React from 'react';
 import { CharacterAvatar } from './CharacterAvatar';
 
+import portraits from './professions.webp';
+
+// Four columns, three rows, in Career City vocabulary order.
+const occupations = [
+  'doctor', 'nurse', 'teacher', 'firefighter',
+  'police', 'chef', 'pilot', 'mechanic',
+  'engineer', 'dentist', 'farmer', 'photographer',
+];
+
 interface VocabIllustrationProps {
   iconKey: string;
   size?: number;
@@ -12,22 +21,21 @@ export const VocabIllustration: React.FC<VocabIllustrationProps> = ({
   size = 76,
   className = '',
 }) => {
-  // Character-based illustrations reuse our rich cartoon CharacterAvatar engine
-  const characterPresets: Record<string, React.ComponentProps<typeof CharacterAvatar>['config']> = {
-    // World 1 Professions
-    doctor: { skinTone: '#F1C6A7', hairStyle: 'short', hairColor: '#3B2F2F', outfitColor: '#FFFFFF', glassesId: 'round', scarfId: 'mint' },
-    nurse: { skinTone: '#E8B896', hairStyle: 'bun', hairColor: '#5C3A21', outfitColor: '#83C9F4' },
-    teacher: { skinTone: '#A56C4C', hairStyle: 'bob', hairColor: '#1E2430', outfitColor: '#C7B9F5', glassesId: 'square' },
-    firefighter: { skinTone: '#D49A73', hairStyle: 'spiky', hairColor: '#28334A', outfitColor: '#FF8A65', hatId: 'cap' },
-    police: { skinTone: '#F1C6A7', hairStyle: 'short', hairColor: '#28334A', outfitColor: '#5E81AC', hatId: 'cap' },
-    chef: { skinTone: '#F8D9C2', hairStyle: 'curly', hairColor: '#5C3A21', outfitColor: '#FFF9F0', hatId: 'beret', scarfId: 'sunshine' },
-    pilot: { skinTone: '#C68B65', hairStyle: 'short', hairColor: '#1E2430', outfitColor: '#28334A', glassesId: 'square', hatId: 'cap' },
-    mechanic: { skinTone: '#E8B896', hairStyle: 'spiky', hairColor: '#6D4C41', outfitColor: '#83C9F4', hatId: 'cap' },
-    engineer: { skinTone: '#A56C4C', hairStyle: 'long', hairColor: '#1E2430', outfitColor: '#FFE18A', hatId: 'explorer' },
-    dentist: { skinTone: '#F8D9C2', hairStyle: 'bob', hairColor: '#8D5524', outfitColor: '#A8E6CF', glassesId: 'round' },
-    farmer: { skinTone: '#D49A73', hairStyle: 'short', hairColor: '#5C3A21', outfitColor: '#A8E6CF', hatId: 'explorer' },
-    photographer: { skinTone: '#F1C6A7', hairStyle: 'curly', hairColor: '#3B2F2F', outfitColor: '#FFD0B5', scarfId: 'lavender' },
+  const portrait = occupations.indexOf(iconKey);
+  if (portrait >= 0) {
+    const column = portrait % 4;
+    const row = Math.floor(portrait / 4);
+    return (
+      <svg width={size} height={size} viewBox="0 0 100 100" className={className}
+        aria-hidden="true" style={{ borderRadius: '24%', overflow: 'hidden' }}>
+        {/* Inset one source pixel to avoid color bleed from neighboring tiles. */}
+        <image href={portraits} x={-column * 101 - 0.5} y={-row * 101 - 0.5}
+          width="404" height="303" />
+      </svg>
+    );
+  }
 
+  const characterPresets: Record<string, React.ComponentProps<typeof CharacterAvatar>['config']> = {
     // World 2 Family
     mother: { skinTone: '#F1C6A7', hairStyle: 'long', hairColor: '#5C3A21', outfitColor: '#FFD0B5' },
     father: { skinTone: '#E8B896', hairStyle: 'short', hairColor: '#3B2F2F', outfitColor: '#83C9F4', beard: true },
