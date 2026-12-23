@@ -4,14 +4,12 @@ import { GameSaveState } from '../../types/game';
 
 interface TitleScreenProps {
   saveState: GameSaveState;
-  onQuickPlay: () => void;
   onStart: () => void;
 }
 
-export const TitleScreen: React.FC<TitleScreenProps> = ({ saveState, onStart, onQuickPlay }) => {
+export const TitleScreen: React.FC<TitleScreenProps> = ({ saveState, onStart }) => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof Element && e.target.closest('button, a, input')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onStart();
@@ -126,10 +124,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ saveState, onStart, on
           </button>
         </div>
 
-        <button type="button" onClick={onQuickPlay}
-          className="rounded-2xl bg-[#FFE18A] text-[#28334A] font-bold py-3 px-6 shadow-md hover:bg-[#FFEBAD] focus-visible:outline-4">
-          Play Professions · Jugar ahora →
-        </button>
+        {/* Single flat control-hint line */}
         <p className="text-xs font-semibold text-white bg-[#28334A]/80 px-4 py-1.5 rounded-full">
           Click or Tap Cards · Drag Word Tiles · Press Enter or Space to Start
         </p>
